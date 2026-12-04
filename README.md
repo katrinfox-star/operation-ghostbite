@@ -1,46 +1,59 @@
 # operation-ghostbite
+[test.html](https://github.com/user-attachments/files/35889032/test.html)
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operation GhostByte - Station 1</title>
+
+<title>Operation GhostByte</title>
 
 <style>
+
 body{
+    margin:0;
     background:#000;
     color:#00ff66;
     font-family:Consolas, monospace;
+}
+
+.container{
     max-width:800px;
     margin:auto;
     padding:20px;
 }
 
-.box{
+.card{
     border:2px solid #00ff66;
     padding:20px;
     margin-top:20px;
+    box-shadow:0 0 15px #00ff66;
 }
 
-h1{
+h1,h2{
     text-align:center;
-    text-shadow:0 0 10px #00ff66;
-}
-
-input{
-    background:black;
-    color:#00ff66;
-    border:1px solid #00ff66;
-    padding:10px;
-    width:200px;
 }
 
 button{
     background:#00ff66;
     color:black;
+    font-weight:bold;
     border:none;
     padding:10px 20px;
     cursor:pointer;
+    margin-left:10px;
+}
+
+input{
+    width:220px;
+    padding:10px;
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+}
+
+.hidden{
+    display:none;
 }
 
 .success{
@@ -48,63 +61,104 @@ button{
     font-size:20px;
 }
 
-.fail{
+.error{
     color:red;
 }
+
 </style>
+
 </head>
 
 <body>
 
-<h1>OPERATION GHOSTBYTE</h1>
+<div class="container">
 
-<div class="box">
+<h1>🕵️ OPERATION GHOSTBYTE</h1>
 
-<h2>Zugriff gewährt</h2>
+<div class="card">
+
+<h2>ZUGRIFF HERGESTELLT</h2>
 
 <p>
 Agenten,
 </p>
 
 <p>
-Der Hacker GHOSTBYTE hat das Sicherheitsnetz von Rutesheim infiltriert.
+Der Hacker <strong>GhostByte</strong> hat das Netzwerk von Rutesheim infiltriert.
 </p>
 
 <p>
-Um den ersten Schlüssel zu erhalten, müsst ihr diesen Code entschlüsseln.
+Um den ersten Sicherheitscode zu erhalten, müsst ihr das Passwort entschlüsseln.
 </p>
 
 <h2>8 - 1 - 3 - 11</h2>
 
-<p>Hinweis: A=1, B=2, C=3 ...</p>
+<p>
+Hinweis:
+A = 1, B = 2, C = 3 ...
+</p>
 
-<input id="answer" placeholder="Lösung eingeben">
-<button onclick="check()">Prüfen</button>
+<input id="answer" placeholder="Passwort eingeben">
+
+<button onclick="checkAnswer()">
+Prüfen
+</button>
 
 <p id="result"></p>
 
 </div>
 
+<div id="nextMission" class="card hidden">
+
+<h2>✅ ZUGRIFF FREIGEGEBEN</h2>
+
+<p>
+Hervorragend gearbeitet Agenten!
+</p>
+
+<p>
+Ihr habt das erste Codefragment gesichert:
+</p>
+
+<h1>A</h1>
+
+<p>
+Notiert dieses Fragment auf eurem Laufzettel.
+</p>
+
+<p>
+Der nächste Hinweis wartet an Station 2.
+</p>
+
+</div>
+
+</div>
+
 <script>
-function check(){
 
-let answer =
-document.getElementById("answer")
-.value
-.toUpperCase()
-.trim();
+function checkAnswer()
+{
+    let answer =
+        document.getElementById("answer")
+        .value
+        .trim()
+        .toUpperCase();
 
-if(answer === "HACK")
-{
-document.getElementById("result").innerHTML =
-"<span class='success'>✓ Zugriff freigegeben<br><br>Codefragment: A</span>";
+    if(answer === "HACK")
+    {
+        document.getElementById("result").innerHTML =
+            "<span class='success'>✓ RICHTIG!</span>";
+
+        document.getElementById("nextMission")
+            .classList.remove("hidden");
+    }
+    else
+    {
+        document.getElementById("result").innerHTML =
+            "<span class='error'>✗ Falscher Code. Versucht es erneut.</span>";
+    }
 }
-else
-{
-document.getElementById("result").innerHTML =
-"<span class='fail'>✗ Falscher Code</span>";
-}
-}
+
 </script>
 
 </body>
