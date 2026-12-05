@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Operation 241</title>
+
+<style>
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border:2px solid #00ff66;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,255,100,0.5);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:12px;
+    width:240px;
+}
+
+button{
+    background:#00ff66;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    color:#00ff66;
+    font-size:20px;
+}
+
+.error{
+    color:red;
+}
+
+.teamBox{
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚨 OPERATION 241 🚨</h1>
+
+<div class="card">
+
+<h2>CYBER-NOTFALL IN RUTESHEIM</h2>
+
+<p>
+Agenten,
+</p>
+
+<p>
+heute Morgen wurde ein groß angelegter Cyberangriff auf das Netzwerk von Rutesheim entdeckt.
+</p>
+
+<p>
+Der unbekannte Täter hat mehrere wichtige Internetsysteme infiziert.
+</p>
+
+<p>
+Die letzte abgefangene Nachricht lautet:
+</p>
+
+<p style="font-size:22px; text-align:center;">
+
+"In 241 Tagen wird Rutesheim dauerhaft vom Internet getrennt."
+
+</p>
+
+<p>
+Falls die Identität des Täters nicht rechtzeitig aufgedeckt wird, droht der vollständige Ausfall des Internets.
+</p>
+
+<p>
+Die Ermittler konnten fünf Datenpakete sicherstellen.
+</p>
+
+<p>
+Jedes Team erhält nur einen Teil der Informationen.
+</p>
+
+<p>
+Nur wenn beide Teams am Ende ihre Ergebnisse zusammenführen, kann der Täter identifiziert werden.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🔐 Erstes Datenpaket</h2>
+
+<p>
+Folgende verschlüsselte Nachricht wurde abgefangen:
+</p>
+
+<h2>VKDGRZ</h2>
+
+<p>
+Hinweis:
+Jeder Buchstabe wurde um drei Stellen im Alphabet verschoben.
+</p>
+
+<input
+id="answer"
+placeholder="Lösung eingeben">
+
+<button onclick="checkAnswer()">
+Prüfen
+</button>
+
+<p id="result"></p>
+
+</div>
+
+<div id="teamSelection" class="card hidden">
+
+<h2>✅ Datensatz entschlüsselt</h2>
+
+<p>
+Das Datenpaket wurde erfolgreich entschlüsselt.
+</p>
+
+<p>
+Wählt jetzt euer Ermittlerteam:
+</p>
+
+<div class="teamBox">
+
+<button onclick="alphaTeam()">
+🟢 Team Alpha
+</button>
+
+<button onclick="betaTeam()">
+🔵 Team Beta
+</button>
+
+</div>
+
+</div>
+
+<div id="missionResult" class="card hidden"></div>
+
+</div>
+
+<script>
+
+function checkAnswer(){
+
+let answer =
+document.getElementById('answer')
+.value
+.trim()
+.toUpperCase();
+
+if(answer === 'SHADOW')
+{
+document.getElementById('result').innerHTML =
+"<span class='success'>✓ Richtig entschlüsselt</span>";
+
+document
+.getElementById('teamSelection')
+.classList
+.remove('hidden');
+}
+else
+{
+document.getElementById('result').innerHTML =
+"<span class='error'>✗ Falscher Code</span>";
+}
+}
+
+function alphaTeam(){
+
+document
+.getElementById('missionResult')
+.classList
+.remove('hidden');
+
+document
+.getElementById('missionResult')
+.innerHTML =
+
+`
+<h2>🟢 TEAM ALPHA</h2>
+
+<p><strong>Datenfragment gesichert</strong></p>
+
+<h1>Position 1 = S</h1>
+
+<p>
+Neue Spur gefunden.
+</p>
+
+<p>
+Ein verdächtiger Datenknoten wurde an einem Fußgängerweg nahe der Dieselstraße entdeckt.
+</p>
+
+<p>
+Begebt euch sofort dorthin.
+</p>
+`;
+}
+
+function betaTeam(){
+
+document
+.getElementById('missionResult')
+.classList
+.remove('hidden');
+
+document
+.getElementById('missionResult')
+.innerHTML =
+
+`
+<h2>🔵 TEAM BETA</h2>
+
+<p><strong>Datenfragment gesichert</strong></p>
+
+<h1>Position 2 = H</h1>
+
+<p>
+Neue Spur gefunden.
+</p>
+
+<p>
+Ein Datenspeicher wurde zwischen Holz und Maschinen entdeckt.
+</p>
+
+<p>
+Begebt euch sofort zum Holzwerk.
+</p>
+`;
+}
+
+</script>
+
+</body>
+</html>
