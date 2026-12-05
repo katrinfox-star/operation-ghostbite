@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minecraft Portal Rechner</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Trebuchet MS', Arial, sans-serif;
+    background:linear-gradient(
+        180deg,
+        #240000,
+        #420000,
+        #120000
+    );
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:700px;
+    margin:40px auto;
+    padding:25px;
+    text-align:center;
+}
+
+.logo{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#ff6a00;
+    text-shadow:0 0 10px #ff4500;
+}
+
+.panel{
+    background:#1b1b1b;
+    border:4px solid #4b0000;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 0 25px rgba(255,100,0,0.5);
+}
+
+.input-group{
+    margin:15px 0;
+}
+
+input{
+    width:120px;
+    padding:12px;
+    margin:5px;
+    text-align:center;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+}
+
+button{
+    margin:6px;
+    padding:12px 18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.overworld{
+    background:#00aa44;
+    color:white;
+}
+
+.nether{
+    background:#ff5500;
+    color:white;
+}
+
+.copy{
+    background:#2196f3;
+    color:white;
+}
+
+.clear{
+    background:#666;
+    color:white;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    background:#111;
+    border-radius:10px;
+    font-size:24px;
+    min-height:80px;
+}
+
+.info{
+    margin-top:20px;
+    color:#bbb;
+}
+
+.footer{
+    margin-top:15px;
+    color:#888;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🔥</div>
+
+<h1>Minecraft Portal Rechner</h1>
+
+<div class="panel">
+
+<div class="input-group">
+
+<input type="number" id="x" placeholder="X">
+
+<input type="number" id="y" placeholder="Y">
+
+<input type="number" id="z" placeholder="Z">
+
+</div>
+
+<button class="nether" onclick="overworldZuNether()">
+🌍 → 🔥 Overworld zu Nether
+</button>
+
+<button class="overworld" onclick="netherZuOverworld()">
+🔥 → 🌍 Nether zu Overworld
+</button>
+
+<br>
+
+<button class="copy" onclick="kopieren()">
+📋 Ergebnis kopieren
+</button>
+
+<button class="clear" onclick="leeren()">
+🗑 Eingaben löschen
+</button>
+
+<div id="ergebnis" class="result">
+
+Gib Koordinaten ein ...
+
+</div>
+
+<div class="info">
+
+Regel in Minecraft:<br>
+🌍 Overworld → Nether = ÷ 8<br>
+🔥 Nether → Overworld = × 8
+
+</div>
+
+<div class="footer">
+Minecraft Portal Koordinaten-Rechner
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function holeWerte(){
+
+let x = parseFloat(document.getElementById("x").value);
+let y = parseFloat(document.getElementById("y").value);
+let z = parseFloat(document.getElementById("z").value);
+
+if(isNaN(x) || isNaN(z)){
+return null;
+}
+
+if(isNaN(y)){
+y = 64;
+}
+
+return {x,y,z};
+
+}
+
+function overworldZuNether(){
+
+let daten = holeWerte();
+
+if(!daten){
+
+document.getElementById("ergebnis").innerHTML =
+"❌ Bitte mindestens X und Z eingeben.";
+
+return;
+
+}
+
+let nx = (daten.x/8).toFixed(1);
+let nz = (daten.z/8).toFixed(1);
+
+document.getElementById("ergebnis").innerHTML =
+
+`
+🔥 <b>Nether-Koordinaten</b><br><br>
+
+X: ${nx}<br>
+Y: ${daten.y}<br>
+Z: ${nz}
+`;
+
+}
+
+function netherZuOverworld(){
+
+let daten = holeWerte();
+
+if(!daten){
+
+document.getElementById("ergebnis").innerHTML =
+"❌ Bitte mindestens X und Z eingeben.";
+
+return;
+
+}
+
+let ox = (daten.x*8).toFixed(1);
+let oz = (daten.z*8).toFixed(1);
+
+document.getElementById("ergebnis").innerHTML =
+
+`
+🌍 <b>Overworld-Koordinaten</b><br><br>
+
+X: ${ox}<br>
+Y: ${daten.y}<br>
+Z: ${oz}
+`;
+
+}
+
+function kopieren(){
+
+let text = document.getElementById("ergebnis").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("✅ Koordinaten wurden kopiert.");
+
+}
+
+function leeren(){
+
+document.getElementById("x").value="";
+document.getElementById("y").value="";
+document.getElementById("z").value="";
+
+document.getElementById("ergebnis").innerHTML =
+"Gib Koordinaten ein ...";
+
+}
+
+</script>
+
+</body>
+</html>
