@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Operation 241 - Holzwerk</title>
+
+<style>
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border:2px solid #00ff66;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,255,100,0.4);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+button{
+    background:#00ff66;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    margin:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:10px;
+    width:220px;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    color:#00ff66;
+    font-size:20px;
+}
+
+.error{
+    color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📦 HOLZWERK</h1>
+
+<div class="card">
+
+<h2>TEAM AUSWÄHLEN</h2>
+
+<button onclick="selectTeam('alpha')">
+🟢 TEAM ALPHA
+</button>
+
+<button onclick="selectTeam('beta')">
+🔵 TEAM BETA
+</button>
+
+<p id="teamInfo"></p>
+
+</div>
+
+<div id="phase1" class="card hidden">
+
+<h2>VERSTECKTER DATENSPEICHER</h2>
+
+<p>
+
+Agenten,
+
+</p>
+
+<p>
+
+Die Ermittler konnten eine Nachricht des Täters
+im Bereich des Holzwerks sicherstellen.
+
+</p>
+
+<p>
+
+"Hier treffen zwei DatenSTRAßEN aufeinander."
+
+</p>
+
+<p>
+
+"Wer die Daten findet, findet die Wahrheit."
+
+</p>
+
+<p>
+
+Untersucht die beiden Straßenschilder.
+
+Wie viele Daten könnt ihr sichern?
+
+</p>
+
+<p>
+
+LOYERN = 6 Daten<br>
+BISMARCK = 8 Daten
+
+</p>
+
+<input id="phase1Answer"
+placeholder="Anzahl Daten">
+
+<button onclick="checkPhase1()">
+Prüfen
+</button>
+
+<p id="phase1Result"></p>
+
+</div>
+
+<div id="phase2" class="card hidden">
+
+<h2>LETZTE SICHERHEITSABFRAGE</h2>
+
+<p>
+
+Datenspeicher geöffnet.
+
+</p>
+
+<p>
+
+Berechnet:
+
+</p>
+
+<h2>14 + 14 = ?</h2>
+
+<input id="phase2Answer"
+placeholder="Ergebnis">
+
+<button onclick="checkPhase2()">
+Prüfen
+</button>
+
+<p id="phase2Result"></p>
+
+</div>
+
+<div id="successCard" class="card hidden">
+
+</div>
+
+</div>
+
+<script>
+
+let team = "";
+
+function selectTeam(teamName){
+
+team = teamName;
+
+document
+.getElementById("phase1")
+.classList
+.remove("hidden");
+
+if(teamName === "alpha"){
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Alpha aktiviert";
+}
+else{
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Beta aktiviert";
+}
+
+}
+
+function checkPhase1(){
+
+let answer =
+document.getElementById("phase1Answer")
+.value
+.trim();
+
+if(answer === "14"){
+
+document.getElementById("phase1Result")
+.innerHTML =
+"<span class='success'>✓ Datenspeicher geöffnet</span>";
+
+document
+.getElementById("phase2")
+.classList
+.remove("hidden");
+
+}
+else{
+
+document.getElementById("phase1Result")
+.innerHTML =
+"<span class='error'>✗ Falsche Anzahl Daten</span>";
+
+}
+
+}
+
+function checkPhase2(){
+
+let answer =
+document.getElementById("phase2Answer")
+.value
+.trim();
+
+if(answer === "28"){
+
+document
+.getElementById("successCard")
+.classList
+.remove("hidden");
+
+if(team === "alpha"){
+
+document.getElementById("successCard").innerHTML =
+
+`
+<h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
+
+<h1>Position 9 = T</h1>
+
+<p>
+
+Ihr habt alle Fragmente eures Teams gesammelt.
+
+</p>
+
+<p>
+
+Trefft euch sofort am Rathaus.
+
+</p>
+
+<p>
+
+Dort befindet sich die Endstation.
+
+</p>
+
+`;
+
+}
+else{
+
+document.getElementById("successCard").innerHTML =
+
+`
+<h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
+
+<h1>Position 4 = D</h1>
+
+<p>
+
+Neue Spur gefunden.
+
+</p>
+
+<p>
+
+Der Täter nutzte den Skateplatz
+als Firewall.
+
+</p>
+
+<p>
+
+Begebt euch sofort dorthin.
+
+</p>
+
+`;
+
+}
+
+document.getElementById("phase2Result").innerHTML =
+"<span class='success'>✓ Richtige Lösung</span>";
+
+}
+else{
+
+document.getElementById("phase2Result").innerHTML =
+"<span class='error'>✗ Falsche Lösung</span>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
