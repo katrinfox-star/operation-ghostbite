@@ -7,7 +7,6 @@
 <title>Operation 241 - Spielplatz</title>
 
 <style>
-
 body{
     background:#000;
     color:#00ff66;
@@ -62,11 +61,9 @@ input{
 .error{
     color:red;
 }
-
 </style>
 
 </head>
-
 <body>
 
 <div class="container">
@@ -100,18 +97,16 @@ Die Ermittler fanden folgende Nachricht:
 </p>
 
 <p>
-
 "Wer nur schaut, sieht nicht die Wahrheit.<br>
 Wer zählt, findet den Schlüssel."
-
 </p>
 
 <p>
-
 Untersucht das hohe Klettergerüst.
+</p>
 
+<p>
 Wie viele runde Teller befinden sich dort?
-
 </p>
 
 <input id="plates" placeholder="Anzahl Teller">
@@ -124,4 +119,145 @@ Prüfen
 
 </div>
 
-<div id="phase2" class
+<div id="phase2" class="card hidden">
+
+<h2>LETZTE SICHERHEITSABFRAGE</h2>
+
+<p>
+Die Anzahl wurde bestätigt.
+</p>
+
+<p>
+Berechnet:
+</p>
+
+<h2>(Anzahl Teller × 7) + Anzahl Teller</h2>
+
+<input id="code" placeholder="Ergebnis">
+
+<button onclick="checkCode()">
+Prüfen
+</button>
+
+<p id="codeResult"></p>
+
+</div>
+
+<div id="successCard" class="card hidden"></div>
+
+</div>
+
+<script>
+
+let team = "";
+
+function selectTeam(teamName){
+
+    team = teamName;
+
+    document.getElementById("phase1").classList.remove("hidden");
+
+    if(teamName === "alpha"){
+        document.getElementById("teamInfo").innerHTML =
+        "✅ Team Alpha aktiviert";
+    }
+    else{
+        document.getElementById("teamInfo").innerHTML =
+        "✅ Team Beta aktiviert";
+    }
+}
+
+function checkPlates(){
+
+    let value =
+    document.getElementById("plates").value.trim();
+
+    if(value === "6"){
+
+        document.getElementById("platesResult").innerHTML =
+        "<span class='success'>✓ Anzahl bestätigt</span>";
+
+        document.getElementById("phase2")
+        .classList.remove("hidden");
+
+    }else{
+
+        document.getElementById("platesResult").innerHTML =
+        "<span class='error'>✗ Das stimmt nicht. Prüft das Klettergerüst erneut.</span>";
+
+    }
+}
+
+function checkCode(){
+
+    let value =
+    document.getElementById("code").value.trim();
+
+    if(value === "48"){
+
+        document.getElementById("successCard")
+        .classList.remove("hidden");
+
+        if(team === "alpha"){
+
+            document.getElementById("successCard").innerHTML = `
+                <h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
+
+                <p>Sicherheitscode bestätigt: 48</p>
+
+                <h1>Position 5 = O</h1>
+
+                <p>
+                Neue Spur gefunden.
+                </p>
+
+                <p>
+                Der Täter wurde zuletzt
+                an einem Ort mit Rampen,
+                Geländern und Sprüngen gesehen.
+                </p>
+
+                <p>
+                Begebt euch sofort dorthin.
+                </p>
+            `;
+
+        }else{
+
+            document.getElementById("successCard").innerHTML = `
+                <h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
+
+                <p>Sicherheitscode bestätigt: 48</p>
+
+                <h1>Position 8 = Y</h1>
+
+                <p>
+                Neue Spur gefunden.
+                </p>
+
+                <p>
+                Im Geheimgang wurde
+                ein weiteres Datenpaket entdeckt.
+                </p>
+
+                <p>
+                Begebt euch sofort dorthin.
+                </p>
+            `;
+        }
+
+        document.getElementById("codeResult").innerHTML =
+        "<span class='success'>✓ Richtig</span>";
+
+    }else{
+
+        document.getElementById("codeResult").innerHTML =
+        "<span class='error'>✗ Falscher Sicherheitscode</span>";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
