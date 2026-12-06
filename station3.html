@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Operation 241 - Spielplatz</title>
+
+<style>
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border:2px solid #00ff66;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,255,100,0.4);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+button{
+    background:#00ff66;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    margin:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:10px;
+    width:220px;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    color:#00ff66;
+    font-size:20px;
+}
+
+.error{
+    color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔦 SPIELPLATZ</h1>
+
+<div class="card">
+
+<h2>TEAM AUSWÄHLEN</h2>
+
+<p>Wählt euer Ermittlerteam.</p>
+
+<button onclick="selectTeam('alpha')">
+🟢 TEAM ALPHA
+</button>
+
+<button onclick="selectTeam('beta')">
+🔵 TEAM BETA
+</button>
+
+<p id="teamInfo"></p>
+
+</div>
+
+<div id="phase1" class="card hidden">
+
+<h2>ÜBERWACHUNGSPROTOKOLL</h2>
+
+<p>
+Die Ermittler fanden folgende Nachricht:
+</p>
+
+<p>
+
+"Wer nur schaut, sieht nicht die Wahrheit.<br>
+Wer zählt, findet den Schlüssel."
+
+</p>
+
+<p>
+
+Untersucht das hohe Klettergerüst.
+
+Wie viele runde Teller befinden sich dort?
+
+</p>
+
+<input id="plates" placeholder="Anzahl Teller">
+
+<button onclick="checkPlates()">
+Prüfen
+</button>
+
+<p id="platesResult"></p>
+
+</div>
+
+<div id="phase2" class
