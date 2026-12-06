@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Operation 241</title>
+<title>Operation 241 - Station 2</title>
 
 <style>
 
@@ -25,19 +25,11 @@ body{
     border:2px solid #00ff66;
     padding:20px;
     margin-top:20px;
-    box-shadow:0 0 15px rgba(0,255,100,0.5);
+    box-shadow:0 0 15px rgba(0,255,100,0.4);
 }
 
 h1,h2{
     text-align:center;
-}
-
-input{
-    background:black;
-    color:#00ff66;
-    border:1px solid #00ff66;
-    padding:12px;
-    width:240px;
 }
 
 button{
@@ -45,9 +37,17 @@ button{
     color:black;
     border:none;
     padding:12px 20px;
+    margin:8px;
     font-weight:bold;
     cursor:pointer;
-    margin:10px;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:10px;
+    width:250px;
 }
 
 .hidden{
@@ -63,77 +63,78 @@ button{
     color:red;
 }
 
-.teamBox{
-    text-align:center;
-}
-
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>🚨 OPERATION 241 🚨</h1>
+<h1>📡 STATION 2</h1>
 
 <div class="card">
 
-<h2>CYBER-NOTFALL IN RUTESHEIM</h2>
+<h2>TEAM AUSWÄHLEN</h2>
+
+<p>
+Bevor ihr fortfahrt, meldet euer Team an.
+</p>
+
+<button onclick="selectTeam('alpha')">
+🟢 TEAM ALPHA
+</button>
+
+<button onclick="selectTeam('beta')">
+🔵 TEAM BETA
+</button>
+
+<p id="teamInfo"></p>
+
+</div>
+
+<div id="mission" class="card hidden">
+
+<h2>DATENKNOTEN ENTDECKT</h2>
 
 <p>
 Agenten,
 </p>
 
 <p>
-heute Morgen wurde ein groß angelegter Cyberangriff auf das Netzwerk von Rutesheim entdeckt.
+die Forensiker konnten ein beschädigtes Datenpaket rekonstruieren.
 </p>
 
 <p>
-Der unbekannte Täter hat mehrere wichtige Internetsysteme infiziert.
+Der unbekannte Täter hat dieselbe Codierung verwendet,
+mit der Computer Buchstaben speichern.
 </p>
 
 <p>
-Die letzte abgefangene Nachricht lautet:
+Entschlüsselt die Nachricht:
 </p>
 
-<p style="font-size:22px; text-align:center;">
+<h2>
 
-"In 241 Tagen wird Rutesheim dauerhaft vom Internet getrennt."
+01000011<br>
+01001111<br>
+01000100<br>
+01000101
 
-</p>
-
-<p>
-Falls die Identität des Täters nicht rechtzeitig aufgedeckt wird, droht der vollständige Ausfall des Internets.
-</p>
-
-<p>
-Die Ermittler konnten fünf Datenpakete sicherstellen.
-</p>
-
-<p>
-Jedes Team erhält nur einen Teil der Informationen.
-</p>
-
-<p>
-Nur wenn beide Teams am Ende ihre Ergebnisse zusammenführen, kann der Täter identifiziert werden.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>🔐 Erstes Datenpaket</h2>
-
-<p>
-Folgende verschlüsselte Nachricht wurde abgefangen:
-</p>
-
-<h2>VKDGRZ</h2>
+</h2>
 
 <p>
 Hinweis:
-Jeder Buchstabe wurde um drei Stellen im Alphabet verschoben.
+Computer speichern Buchstaben als Zahlen.
 </p>
+
+<button onclick="showHint()">
+💡 Hinweis anzeigen
+</button>
+
+<p id="hint"></p>
+
+<br>
 
 <input
 id="answer"
@@ -147,125 +148,147 @@ Prüfen
 
 </div>
 
-<div id="teamSelection" class="card hidden">
-
-<h2>✅ Datensatz entschlüsselt</h2>
-
-<p>
-Das Datenpaket wurde erfolgreich entschlüsselt.
-</p>
-
-<p>
-Wählt jetzt euer Ermittlerteam:
-</p>
-
-<div class="teamBox">
-
-<button onclick="alphaTeam()">
-🟢 Team Alpha
-</button>
-
-<button onclick="betaTeam()">
-🔵 Team Beta
-</button>
+<div id="successCard" class="card hidden">
 
 </div>
-
-</div>
-
-<div id="missionResult" class="card hidden"></div>
 
 </div>
 
 <script>
 
+let team = "";
+
+function selectTeam(teamName){
+
+team = teamName;
+
+document
+.getElementById("mission")
+.classList
+.remove("hidden");
+
+if(teamName === "alpha"){
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Alpha aktiviert";
+}
+else{
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Beta aktiviert";
+}
+
+}
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+
+`
+Tipp:<br><br>
+
+01000011 = 67<br>
+
+67 entspricht dem Buchstaben C.<br><br>
+
+Versucht nun die anderen Zahlen zu entschlüsseln.
+`;
+
+}
+
 function checkAnswer(){
 
 let answer =
-document.getElementById('answer')
+document.getElementById("answer")
 .value
 .trim()
 .toUpperCase();
 
-if(answer === 'SHADOW')
-{
-document.getElementById('result').innerHTML =
-"<span class='success'>✓ Richtig entschlüsselt</span>";
+if(answer === "CODE"){
 
 document
-.getElementById('teamSelection')
+.getElementById("successCard")
 .classList
-.remove('hidden');
-}
-else
-{
-document.getElementById('result').innerHTML =
-"<span class='error'>✗ Falscher Code</span>";
-}
-}
+.remove("hidden");
 
-function alphaTeam(){
+if(team === "alpha"){
 
-document
-.getElementById('missionResult')
-.classList
-.remove('hidden');
-
-document
-.getElementById('missionResult')
-.innerHTML =
+document.getElementById("successCard").innerHTML =
 
 `
-<h2>🟢 TEAM ALPHA</h2>
+<h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
 
-<p><strong>Datenfragment gesichert</strong></p>
+<p>
+Lösung bestätigt:
+</p>
 
-<h1>Position 1 = S</h1>
+<h2>CODE</h2>
+
+<p>
+Neues Datenfragment gesichert:
+</p>
+
+<h1>Position 3 = A</h1>
 
 <p>
 Neue Spur gefunden.
 </p>
 
 <p>
-Ein verdächtiger Datenknoten wurde an einem Fußgängerweg nahe der Dieselstraße entdeckt.
+Der nächste Hinweis befindet sich an einem Ort,
+an dem geklettert, geschaukelt und gerutscht wird.
 </p>
 
 <p>
 Begebt euch sofort dorthin.
 </p>
 `;
+
 }
+else{
 
-function betaTeam(){
-
-document
-.getElementById('missionResult')
-.classList
-.remove('hidden');
-
-document
-.getElementById('missionResult')
-.innerHTML =
+document.getElementById("successCard").innerHTML =
 
 `
-<h2>🔵 TEAM BETA</h2>
+<h2>✅ DATENPAKET ENTSCHLÜSSELT</h2>
 
-<p><strong>Datenfragment gesichert</strong></p>
+<p>
+Lösung bestätigt:
+</p>
 
-<h1>Position 2 = H</h1>
+<h2>CODE</h2>
+
+<p>
+Neues Datenfragment gesichert:
+</p>
+
+<h1>Position 4 = D</h1>
 
 <p>
 Neue Spur gefunden.
 </p>
 
 <p>
-Ein Datenspeicher wurde zwischen Holz und Maschinen entdeckt.
+Der nächste Hinweis befindet sich an einem Ort,
+an dem geklettert, geschaukelt und gerutscht wird.
 </p>
 
 <p>
-Begebt euch sofort zum Holzwerk.
+Begebt euch sofort dorthin.
 </p>
 `;
+
+}
+
+document.getElementById("result").innerHTML =
+"<span class='success'>✓ Richtig</span>";
+
+}
+else{
+
+document.getElementById("result").innerHTML =
+"<span class='error'>✗ Falscher Code</span>";
+
+}
+
 }
 
 </script>
