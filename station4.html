@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Operation 241 - Skateplatz</title>
+
+<style>
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border:2px solid #00ff66;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,255,100,0.4);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+button{
+    background:#00ff66;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    margin:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:10px;
+    width:220px;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    color:#00ff66;
+    font-size:20px;
+}
+
+.error{
+    color:red;
+}
+
+.timer{
+    font-size:50px;
+    text-align:center;
+    color:#00ff66;
+    margin:20px;
+}
+
+.warning{
+    color:red;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.3;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏀 SKATEPLATZ</h1>
+
+<div class="card">
+
+<h2>TEAM AUSWÄHLEN</h2>
+
+<button onclick="selectTeam('alpha')">
+🟢 TEAM ALPHA
+</button>
+
+<button onclick="selectTeam('beta')">
+🔵 TEAM BETA
+</button>
+
+<p id="teamInfo"></p>
+
+</div>
+
+<div id="mission" class="card hidden">
+
+<h2>FIREWALL AKTIV</h2>
+
+<p>
+
+Agenten,
+
+</p>
+
+<p>
+
+Der Täter hat seine Daten über diesen Standort übertragen.
+
+Die Firewall blockiert den Zugriff.
+
+</p>
+
+<p>
+
+Nur Teams mit ausreichend Geschicklichkeit können den Server freischalten.
+
+</p>
+
+<p>
+
+MISSION:
+
+Jedes Teammitglied muss innerhalb von 3 Minuten mindestens einmal den Basketballkorb treffen.
+
+</p>
+
+<div id="timer" class="timer">
+03:00
+</div>
+
+<button onclick="startTimer()">
+🚀 MISSION STARTEN
+</button>
+
+</div>
+
+<div id="afterTimer" class="card hidden">
+
+<h2>MISSION ABSCHLUSS</h2>
+
+<p>
+
+Habt alle Teammitglieder mindestens einmal getroffen?
+
+</p>
+
+<button onclick="showRiddle()">
+✅ JA
+</button>
+
+</div>
+
+<div id="riddle" class="card hidden">
+
+<h2>FIREWALL-CODE</h2>
+
+<p>
+
+Bevor die Firewall geöffnet werden kann,
+muss noch eine letzte Sicherheitsabfrage bestanden werden.
+
+</p>
+
+<h2>
+
+2 → 4 → 8 → 16 → 32 → ?
+
+</h2>
+
+<input id="solution" placeholder="Lösung">
+
+<button onclick="checkSolution()">
+Prüfen
+</button>
+
+<p id="solutionResult"></p>
+
+</div>
+
+<div id="successCard" class="card hidden">
+
+</div>
+
+</div>
+
+<script>
+
+let team = "";
+let seconds = 180;
+let timerRunning = false;
+
+function selectTeam(teamName){
+
+team = teamName;
+
+document
+.getElementById("mission")
+.classList
+.remove("hidden");
+
+if(teamName === "alpha"){
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Alpha aktiviert";
+}
+else{
+document.getElementById("teamInfo").innerHTML =
+"✅ Team Beta aktiviert";
+}
+
+}
+
+function startTimer(){
+
+if(timerRunning) return;
+
+timerRunning = true;
+
+const timerDisplay =
+document.getElementById("timer");
+
+let interval = setInterval(function(){
+
+seconds--;
+
+let min =
+Math.floor(seconds / 60);
+
+let sec =
+seconds % 60;
+
+timerDisplay.innerHTML =
+String(min).padStart(2,"0")
++ ":" +
+String(sec).padStart(2,"0");
+
+if(seconds <= 30){
+timerDisplay.classList.add("warning");
+}
+
+if(seconds <= 0){
+
+clearInterval(interval);
+
+timerDisplay.innerHTML =
+"ZEIT ABGELAUFEN";
+
+}
+
+},1000);
+
+document
+.getElementById("afterTimer")
+.classList
+.remove("hidden");
+
+}
+
+function showRiddle(){
+
+document
+.getElementById("riddle")
+.classList
+.remove("hidden");
+
+}
+
+function checkSolution(){
+
+let answer =
+document.getElementById("solution")
+.value
+.trim();
+
+if(answer === "64"){
+
+document
+.getElementById("successCard")
+.classList
+.remove("hidden");
+
+if(team === "alpha"){
+
+document.getElementById("successCard").innerHTML =
+
+`
+<h2>✅ FIREWALL GEKNACKT</h2>
+
+<h1>Position 7 = B</h1>
+
+<p>
+Neue Spur gefunden.
+</p>
+
+<p>
+Im Holzwerk wurde ein weiteres Datenpaket entdeckt.
+</p>
+
+<p>
+Begebt euch sofort dorthin.
+</p>
+
+`;
+
+}
+else{
+
+document.getElementById("successCard").innerHTML =
+
+`
+<h2>✅ FIREWALL GEKNACKT</h2>
+
+<h1>Position 6 = W</h1>
+
+<p>
+Neue Spur gefunden.
+</p>
+
+<p>
+Der Täter wurde zuletzt an einem Ort gesehen,
+an dem in luftiger Höhe geklettert und gerutscht wird.
+</p>
+
+<p>
+Agent Frida wohnt ganz in der Nähe.
+</p>
+
+<p>
+Begebt euch sofort dorthin.
+</p>
+
+`;
+
+}
+
+document.getElementById("solutionResult").innerHTML =
+"<span class='success'>✓ Richtige Lösung</span>";
+
+}
+else{
+
+document.getElementById("solutionResult").innerHTML =
+"<span class='error'>✗ Falsche Lösung</span>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
