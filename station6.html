@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Operation 241 - Finale</title>
+
+<style>
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    border:2px solid #00ff66;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,255,100,0.4);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+input{
+    background:black;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    padding:10px;
+    width:300px;
+}
+
+button{
+    background:#00ff66;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.success{
+    color:#00ff66;
+}
+
+.error{
+    color:red;
+}
+
+.hidden{
+    display:none;
+}
+
+.big{
+    font-size:36px;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚨 FINALE 🚨</h1>
+
+<div class="card">
+
+<h2>KRITISCHER SYSTEMALARM</h2>
+
+<p>
+
+Agenten,
+
+</p>
+
+<p>
+
+ihr habt alle Datenfragmente gesammelt.
+
+</p>
+
+<p>
+
+Die Internet-Abschaltung von Rutesheim steht kurz bevor.
+
+</p>
+
+<p>
+
+Der Täter hat seine Identität in zehn Fragmente aufgeteilt.
+
+</p>
+
+<p>
+
+Nur wenn ihr die Fragmente in die richtige Reihenfolge bringt,
+kann der Abschaltcode deaktiviert werden.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>GESAMMELTE POSITIONEN</h2>
+
+<p>
+
+Position 1 = ?<br>
+Position 2 = ?<br>
+Position 3 = ?<br>
+Position 4 = ?<br>
+Position 5 = ?<br>
+Position 6 = ?<br>
+Position 7 = ?<br>
+Position 8 = ?<br>
+Position 9 = ?<br>
+Position 10 = ?
+
+</p>
+
+<p>
+
+Legt eure Datenfragmente zusammen
+und rekonstruiert die Identität des Täters.
+
+</p>
+
+<br>
+
+<input
+id="solution"
+placeholder="Name des Täters">
+
+<br><br>
+
+<button onclick="checkSolution()">
+IDENTITÄT PRÜFEN
+</button>
+
+<p id="result"></p>
+
+</div>
+
+<div id="successCard" class="card hidden">
+
+<h2>✅ IDENTITÄT BESTÄTIGT</h2>
+
+<div class="big">
+
+SHADOWBYTE
+
+</div>
+
+<p>
+
+Der Täter wurde erfolgreich identifiziert.
+
+</p>
+
+<p>
+
+Der Abschaltcode wurde deaktiviert.
+
+</p>
+
+<p>
+
+Die Internetverbindung von Rutesheim bleibt erhalten.
+
+</p>
+
+<p>
+
+Die Abschaltung in 241 Tagen wurde verhindert.
+
+</p>
+
+<h2>🏆 MISSION ERFOLGREICH</h2>
+
+<h2>SCHATZKISTENCODE</h2>
+
+<div class="big">
+
+2416
+
+</div>
+
+<p>
+
+⭐⭐⭐⭐⭐
+
+</p>
+
+<p>
+
+Cyber-Agenten Level 1 erreicht
+
+</p>
+
+<p>
+
+Rutesheim Security Force
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function checkSolution(){
+
+let answer =
+document.getElementById("solution")
+.value
+.trim()
+.toUpperCase();
+
+if(answer === "SHADOWBYTE"){
+
+document
+.getElementById("successCard")
+.classList
+.remove("hidden");
+
+document.getElementById("result").innerHTML =
+"<span class='success'>✓ Identität bestätigt</span>";
+
+}
+else{
+
+document.getElementById("result").innerHTML =
+"<span class='error'>✗ Identität nicht bestätigt. Überprüft eure Positionen erneut.</span>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
